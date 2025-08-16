@@ -1,0 +1,192 @@
+$color: #4682B4;
+
+/* Replace this old rule:
+.card { width: 40%; margin: auto !important; margin-top: 10% !important; }
+*/
+
+/* New: responsive card that clamps width sensibly on phones */
+.card {
+  max-width: 360px;                   /* hard cap on wide screens */
+  width: min(90%, 360px);             /* fluid on small screens */
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: grid;                      /* center logo inside */
+  place-items: center;
+}
+
+/* Make the logo scale down but never overflow */
+.card-img-top {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 120px;                  /* tune this if you want smaller/larger */
+  object-fit: contain;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.card, .card * {
+  text-align: center;
+}
+
+/* Optional: desktop bump if you want it a bit wider on big screens */
+@media (min-width: 992px) {
+  .card { width: 180px; }
+}
+
+/* Header safe-area so notch/status bar doesn't squash layout on iOS */
+/* iOS-safe areas + dynamic viewport height */
+.header { padding-top: calc(env(safe-area-inset-top) + 8px); }
+@supports (height: 1dvh) {
+  .inner-header { height: 20dvh; }
+  .waves { height: 15dvh; }
+}
+
+h3 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  letter-spacing: 2px;
+  font-size: 32px;
+}
+p {
+  font-family: "Lato", sans-serif;
+  letter-spacing: 1px;
+  font-size: 14px;
+  color: #333333;
+}
+
+.header {
+  position: relative;
+  text-align: center;
+  background: linear-gradient(60deg, $color 0%, $color 100%);
+  color: white;
+}
+
+.inner-header {
+  height: 20vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.flex {
+  /*Flexbox for containers*/
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.bottom-container {
+  display: flex;
+  align-items: center;
+}
+
+a {
+  text-decoration: none;
+  margin: 0px 5px;
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: 0px;
+  font-size: 14px;
+  font-weight: 600;
+  color: limegreen;
+}
+
+.waves {
+  position: relative;
+  width: 100%;
+  height: 15vh;
+  margin-bottom: -7px; /*Fix for safari gap*/
+  min-height: 100px;
+  max-height: 150px;
+}
+
+.content {
+  position: relative;
+  height: 100%;
+  text-align: center;
+  background-color: white;
+}
+
+/* Animation */
+
+.parallax > use {
+  animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+.parallax > use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+.parallax > use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+}
+.parallax > use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 13s;
+}
+.parallax > use:nth-child(4) {
+  animation-delay: -5s;
+  animation-duration: 20s;
+}
+@keyframes move-forever {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+/*Shrinking for mobile*/
+@media (max-width: 768px) {
+  .waves {
+    height: 40px;
+    min-height: 40px;
+  }
+  .content {
+    height: 70vh;
+  }
+  h1 {
+    font-size: 24px;
+  }
+}
+
+form {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 10px;
+  margin: 10px;
+}
+
+input {
+  width: 80%;
+  padding: 8px;
+  margin: 10px;
+  height: 32px;
+  font-size: 1rem;
+  border: none;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+  border-radius: 25px;
+  outline: none;
+  text-align: center;
+}
+
+.login-btn {
+  font-size: 1rem;
+  border: none;
+  height: 44px;
+  width: 40%;
+  margin: 20px 10px;
+  border-radius: 25px;
+  background-color: $color;
+  color: #ffffff;
+}
+
+button:hover {
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
